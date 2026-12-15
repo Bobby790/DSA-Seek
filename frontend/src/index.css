@@ -1,0 +1,80 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+  background-color: #050d0a;
+  color: #c8ede3;
+  overflow-x: hidden;
+}
+
+/* Cursor blink */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+.cursor-blink {
+  animation: blink 1s step-end infinite;
+}
+
+/* Scanline overlay */
+.scanlines::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 3px,
+    rgba(0, 229, 160, 0.015) 3px,
+    rgba(0, 229, 160, 0.015) 4px
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Waveform animation */
+@keyframes waveform-pulse {
+  0%, 100% { transform: scaleY(0.4); }
+  50% { transform: scaleY(1); }
+}
+
+.wave-bar {
+  width: 3px;
+  background: #00e5a0;
+  border-radius: 2px;
+  transform-origin: bottom;
+}
+
+/* Glow pulse on active */
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 6px #00e5a030; }
+  50%       { box-shadow: 0 0 18px #00e5a060; }
+}
+
+.result-active {
+  animation: glow-pulse 2s ease-in-out infinite;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: #081410; }
+::-webkit-scrollbar-thumb { background: #1a3530; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #00e5a040; }
+
+/* Highlight keyword in search result */
+mark {
+  background: transparent;
+  color: #00e5a0;
+  font-weight: 600;
+}

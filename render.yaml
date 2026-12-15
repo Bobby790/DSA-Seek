@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: dsa-seek
+    env: python
+    buildCommand: cd frontend && npm install && npm run build && cd ../backend && pip install --no-cache-dir -r requirements.txt && pip install --no-cache-dir -e .
+    # --limit-max-requests recycles the worker every 500 requests as a safety
+    # net against slow memory drift on the free tier (512 MB limit).
+    startCommand: cd backend && uvicorn api.main:app --host 0.0.0.0 --port $PORT --workers 1 --limit-max-requests 500
+    envVars:
+      - key: YTRAG_GEMINI_MODEL
+        value: gemini-2.0-flash
+      - key: YTRAG_UPSERT_BATCH
+        value: "32"

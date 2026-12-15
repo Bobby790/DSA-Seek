@@ -1,0 +1,13 @@
+fastembed>=0.3.0
+fastapi>=0.141.0
+uvicorn>=0.52.0
+pydantic>=2.13.0
+# sentence-transformers intentionally excluded from production requirements:
+# it pulls in full PyTorch (~500 MB) which OOMs on Render's free tier.
+# fastembed (ONNX, ~50 MB) is the preferred embedder and is used in prod.
+# Install sentence-transformers locally only if you need the fallback path.
+qdrant-client>=1.19.0
+google-genai>=2.19.0
+python-dotenv>=1.0.0
+typer>=0.21.0
+rich>=14.0.0

@@ -1,0 +1,21 @@
+# Python / Environment
+backend/.venv/
+backend/__pycache__/
+backend/*/__pycache__/
+backend/*.pyc
+backend/.env
+
+# Local Qdrant / Cache data
+backend/.ytrag/
+backend/audio/
+backend/index/
+
+# Node / React
+frontend/node_modules/
+frontend/.vite/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
